@@ -107,7 +107,7 @@ def page(L):
 <meta name="description" content="{L["desc"]}">
 <meta name="theme-color" content="#1f7a4a">
 {fav}{alts}
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="langbar"><div class="wrap"><nav class="lang" aria-label="Sprache / Language">{switch}</nav></div></div>
