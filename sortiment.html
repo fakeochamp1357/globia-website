@@ -6,7 +6,6 @@
 <title>Sortiment – Globia, Supermarkt für Afrika &amp; Asien in Mönchengladbach</title>
 <meta name="description" content="Das komplette Sortiment von Globia: Gewürze, Öle, Reis, Tiefkühlware, Getränke, Kosmetik und mehr, mit Preisen und Grundpreisen.">
 <meta name="theme-color" content="#1f7a4a">
-<meta name="referrer" content="no-referrer">
 <link rel="icon" href="logo/korb.svg">
 <style>
 :root{
@@ -276,7 +275,7 @@ noscript p{padding:24px;text-align:center}
   <div>
     <a class="logo" href="/" dir="ltr" style="color:#fff;font-size:1.2rem"><img src="logo/korb.svg" alt="" width="40" height="35">globia</a>
   </div>
-  <div style="flex:1 1 320px;opacity:.85">Alle Preise in Euro inkl. gesetzlicher MwSt., Grundpreise nach Preisangabenverordnung. Abbildungen sind Symbol- bzw. Beispielbilder. Produktfotos teilweise von <a href="https://world.openfoodfacts.org" style="margin:0">Open Food Facts</a> (Lizenz <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" style="margin:0">CC BY-SA</a>). Irrtümer und Preisänderungen vorbehalten. Alkoholische Getränke nur an Personen ab 16 Jahren.</div>
+  <div style="flex:1 1 320px;opacity:.85">Alle Preise in Euro inkl. gesetzlicher MwSt., Grundpreise nach Preisangabenverordnung. Abbildungen sind Symbolbilder. Irrtümer und Preisänderungen vorbehalten. Alkoholische Getränke nur an Personen ab 16 Jahren.</div>
   <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span>© 2026 Globia</span></div>
 </div></footer>
 
@@ -298,7 +297,7 @@ const CONFIG = {
   /* Produktfotos: Eigene Fotos in das Feld "img" jedes Produkts eintragen (siehe products.json).
      Optional kann das Bild anhand der EAN von Open Food Facts nachgeladen werden. Dabei verbindet sich der
      Browser deiner Besucher mit openfoodfacts.org (IP-Adresse geht an Dritte) – deshalb standardmäßig AUS. */
-  OFF_IMAGES: true
+  OFF_IMAGES: false
 };
 /* ======================================================= */
 let DATA;
@@ -335,21 +334,18 @@ function imgHTML(p,big){
   return ph(p);
 }
 const offCache = {};
-async function offLookup(ean){
-  if(!(ean in offCache)){
-    offCache[ean] = fetch(`https://world.openfoodfacts.org/api/v2/product/${ean}.json?fields=image_front_small_url,image_front_url`,{referrerPolicy:"no-referrer"})
-      .then(r=>r.ok?r.json():null).then(j=>{ const u=j&&j.product&&(j.product.image_front_small_url||j.product.image_front_url); return u? u.replace(/\.(100|200)\.jpg$/,".400.jpg") : null })
-      .catch(()=>null);
-  }
-  return offCache[ean];
-}
-function hydrateOFF(root){
+async function hydrateOFF(root){
   if(!CONFIG.OFF_IMAGES) return;
-  const els=[...root.querySelectorAll("[data-off]")];
-  let i=0;
-  const worker=async()=>{ while(i<els.length){ const el=els[i++]; const ean=el.dataset.off; el.removeAttribute("data-off");
-    const u=await offLookup(ean); if(u){ el.innerHTML=`<img class="pi" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`; el.dataset.src="off"; } } };
-  for(let k=0;k<6;k++) worker();
+  for(const el of root.querySelectorAll("[data-off]")){
+    const ean=el.dataset.off; el.removeAttribute("data-off");
+    try{
+      if(!(ean in offCache)){
+        const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${ean}.json?fields=image_front_small_url`);
+        const j = await r.json(); offCache[ean] = j.product && j.product.image_front_small_url || null;
+      }
+      if(offCache[ean]) el.innerHTML = `<img class="pi" src="${esc(offCache[ean])}" alt="" loading="lazy">`;
+    }catch(e){ offCache[ean]=null }
+  }
 }
 function qtyStep(p){ return p.loose ? .5 : 1 }
 function fmtQty(p,q){ return p.loose ? (q).toLocaleString("de-DE")+" kg" : q+"×" }
@@ -479,7 +475,7 @@ function openProduct(id){
       <p style="margin:6px 0">${esc(p.desc)}</p>
       <dl><dt>Volumen / Inhalt</dt><dd>${esc(p.size)}</dd>${p.base?`<dt>Grundpreis</dt><dd>${esc(p.base)}</dd>`:""}<dt>Kategorie</dt><dd>${esc(p.cat)}</dd>${p.ean?`<dt>Barcode (EAN)</dt><dd>${esc(p.ean)}</dd>`:""}${p.age?`<dt>Altersfreigabe</dt><dd>ab ${p.age} Jahren</dd>`:""}</dl>
       <div class="add" data-for="${p.id}">${q?stepHTML(p,q):`<button class="btn" data-add="${p.id}">In die Liste</button>`}</div>
-      <p class="note">Abbildung ähnlich. Zutaten und Allergene bitte der Verpackung entnehmen.${CONFIG.OFF_IMAGES&&p.ean&&!p.img?' Produktfoto (falls vorhanden): <a href="https://world.openfoodfacts.org/product/'+esc(p.ean)+'" target="_blank" rel="noopener">Open Food Facts</a>, Lizenz <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener">CC BY-SA</a>.':""}</p></div></div>`;
+      <p class="note">Abbildung ähnlich. Zutaten und Allergene bitte der Verpackung entnehmen.</p></div></div>`;
   $("#modal").classList.add("on"); $("#scrim").classList.add("on"); $("#mx").focus(); hydrateOFF($("#modal"));
 }
 function closeAll(){ const mn=document.getElementById("kfmenu"); if(mn) mn.hidden=true; $("#modal").classList.remove("on"); $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); $("#scrim").classList.remove("on"); const f=$("#filters"); f&&f.classList.remove("on"); }
