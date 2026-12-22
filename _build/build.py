@@ -67,8 +67,28 @@ LANGS = [
       cats=['चावल और आटा', 'मसाले और सॉस', 'फल और सब्ज़ियाँ', 'फ्रोज़न सामान', 'पेय और स्नैक्स', 'खाना पकाने का सामान']),
 ]
 
+# Kopfzeile im Kaufland-Stil
+KF = {
+ 'de': dict(box='Online-<br>Sortiment', shop='Online-Sortiment', store='Filiale', list='Einkaufsliste', all='Alle Kategorien', search='Produkte durchsuchen'),
+ 'en': dict(box='Online<br>products', shop='Online products', store='Our store', list='Shopping list', all='All categories', search='Search products'),
+ 'fr': dict(box='Produits<br>en ligne', shop='Produits en ligne', store='Magasin', list='Liste de courses', all='Toutes les catégories', search='Rechercher des produits'),
+ 'es': dict(box='Productos<br>online', shop='Productos online', store='Tienda', list='Lista de compras', all='Todas las categorías', search='Buscar productos'),
+ 'ur': dict(box='آن لائن<br>مصنوعات', shop='آن لائن مصنوعات', store='دکان', list='خریداری کی فہرست', all='تمام زمرے', search='مصنوعات تلاش کریں'),
+ 'hi': dict(box='ऑनलाइन<br>उत्पाद', shop='ऑनलाइन उत्पाद', store='दुकान', list='खरीदारी सूची', all='सभी श्रेणियाँ', search='उत्पाद खोजें'),
+}
+CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>'
+SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>'
+try:
+    _cats = json.load(open(os.path.join(ROOT, 'produkte.json'), encoding='utf-8'))['categories']
+except Exception:
+    _cats = {}
+MENU_CATS = sorted(_cats.items(), key=lambda kv: -kv[1])
+
 
 def page(L):
+    K = KF[L['code']]
+    menu = f'<a href="sortiment.html#/alle=1"><b>Alle Produkte</b></a>' + ''.join(
+        f'<a href="sortiment.html#/kat={quote(c)}">{c.replace("&", "&amp;")}<small>{n}</small></a>' for c, n in MENU_CATS)
     alts = '\n'.join(f'<link rel="alternate" hreflang="{x["code"]}" href="https://globia.shop/{"" if x["file"] == "index.html" else x["file"]}">' for x in LANGS)
     switch = ''.join(
         f'<a href="{"/" if x["file"] == "index.html" else x["file"]}" lang="{x["code"]}"'
@@ -90,9 +110,28 @@ def page(L):
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="/" dir="ltr">{I["logo"]}Globia</a>
-  <nav class="lang" aria-label="Sprache / Language">{switch}</nav>
+<div class="langbar"><div class="wrap"><nav class="lang" aria-label="Sprache / Language">{switch}</nav></div></div>
+<header class="kfh"><div class="wrap">
+  <a class="kf-logo" href="/" dir="ltr" aria-label="Globia"><span class="kf-sq">{I["logo"]}<b>Globia</b></span><span class="kf-sq2">{K["box"]}</span></a>
+  <div class="kf-right">
+    <div class="kf-top">
+      <nav class="kf-tabs"><a href="sortiment.html">{K["shop"]}</a><a href="#besuch" aria-current="page">{K["store"]}</a></nav>
+      <div class="kf-icons" dir="ltr">
+        <a href="#besuch">{I["clock"]}<span>{L["hours_t"]}</span></a>
+        <a href="{MAPS}">{I["pin"]}<span>{L["route"]}</span></a>
+        <a href="tel:{PHONE}">{I["phone"]}<span>{L["call"]}</span></a>
+        <a href="sortiment.html">{CART}<span>{K["list"]}</span></a>
+      </div>
+    </div>
+    <div class="kf-bottom">
+      <details class="kf-cats"><summary><i aria-hidden="true"></i><span>{K["all"]}</span></summary>
+        <div class="kf-menu" lang="de">{menu}</div></details>
+      <form class="kf-search" role="search" action="sortiment.html" onsubmit="event.preventDefault();location.href='sortiment.html#/q='+encodeURIComponent(this.q.value.trim())">
+        <input name="q" type="search" placeholder="{K["search"]}" aria-label="{K["search"]}">
+        <button type="submit" aria-label="{K["search"]}">{SEARCH}</button>
+      </form>
+    </div>
+  </div>
 </div></header>
 
 <div class="hero"><div class="wrap">
