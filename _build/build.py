@@ -2,6 +2,7 @@
 # Run from the repo root:  python3 _build/build.py
 # Edit texts in LANGS below, then re-run and commit the generated .html files.
 import json, os
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I = json.load(open(os.path.join(ROOT, '_build', 'icons.json'), encoding='utf-8'))
@@ -10,6 +11,8 @@ PHONE = '+4915215994879'
 PHONE_SHOWN = '+49 152 15994879'
 EMAIL = 'pind-enterprise114@proton.me'
 MAPS = 'https://www.google.com/maps/search/?api=1&amp;query=Hindenburgstra%C3%9Fe+220%2C+41061+M%C3%B6nchengladbach'
+# Ziel-Kategorie in sortiment.html für die 6 Kacheln (gleiche Reihenfolge wie CAT_ICONS)
+CAT_LINKS = ['Reis, Mehl & Getreide', 'Gewürze & Saucen', 'Obst & Gemüse', 'Tiefkühl', 'Getränke alkoholfrei', 'Speiseöl']
 CAT_ICONS = [('grain', 'var(--gold)'), ('pepper', 'var(--red)'), ('leaf', 'var(--green)'),
              ('snow', 'var(--teal)'), ('cup', 'var(--orange)'), ('pot', '#8a5a2b')]
 
@@ -71,8 +74,8 @@ def page(L):
         f'<a href="{"/" if x["file"] == "index.html" else x["file"]}" lang="{x["code"]}"'
         + (' aria-current="page"' if x is L else '') + f'>{x["name"]}</a>' for x in LANGS)
     cats = '\n'.join(
-        f'      <div class="cat"><div class="icon" style="background:{c}">{I[i]}</div><h3>{t}</h3></div>'
-        for (i, c), t in zip(CAT_ICONS, L['cats']))
+        f'      <a class="cat" href="sortiment.html#/kat={quote(k)}"><div class="icon" style="background:{c}">{I[i]}</div><h3>{t}</h3></a>'
+        for (i, c), t, k in zip(CAT_ICONS, L['cats'], CAT_LINKS))
     hours = '<br>'.join(L['hours'])
     fav = f'<link rel="icon" href="{I["favicon"]}">\n' if I.get('favicon') else ''
     return f'''<!doctype html>
