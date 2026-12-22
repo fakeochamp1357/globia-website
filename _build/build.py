@@ -20,7 +20,7 @@ LANGS = [
       h1='Lebensmittel aus <em>Afrika &amp; Asien</em>', sub='Ihr Supermarkt in Mönchengladbach',
       call='Anrufen', route='Route', address='Adresse', hours_t='Öffnungszeiten',
       hours=['<strong>Montag – Samstag: 10:00 – 20:00 Uhr</strong>', 'Sonntag: geschlossen'],
-      contact='Kontakt', products='Unser Sortiment',
+      contact='Kontakt', products='Unser Sortiment', shop='Alle Produkte ansehen',
       cats=['Reis &amp; Mehl', 'Gewürze &amp; Saucen', 'Obst &amp; Gemüse', 'Tiefkühlware', 'Getränke &amp; Snacks', 'Kochzutaten']),
  dict(code='en', file='en.html', name='English', dir='ltr',
       title='Globia – Supermarket for African &amp; Asian food in Mönchengladbach',
@@ -28,7 +28,7 @@ LANGS = [
       h1='Groceries from <em>Africa &amp; Asia</em>', sub='Your supermarket in Mönchengladbach',
       call='Call us', route='Directions', address='Address', hours_t='Opening hours',
       hours=['<strong>Monday – Saturday: 10 am – 8 pm</strong>', 'Sunday: closed'],
-      contact='Contact', products='Our products',
+      contact='Contact', products='Our products', shop='Browse all products',
       cats=['Rice &amp; flour', 'Spices &amp; sauces', 'Fruit &amp; vegetables', 'Frozen food', 'Drinks &amp; snacks', 'Cooking essentials']),
  dict(code='fr', file='fr.html', name='Français', dir='ltr',
       title='Globia – Supermarché africain et asiatique à Mönchengladbach',
@@ -36,7 +36,7 @@ LANGS = [
       h1='Produits d’<em>Afrique et d’Asie</em>', sub='Votre supermarché à Mönchengladbach',
       call='Appeler', route='Itinéraire', address='Adresse', hours_t='Horaires d’ouverture',
       hours=['<strong>Lundi – samedi : 10h – 20h</strong>', 'Dimanche : fermé'],
-      contact='Contact', products='Nos produits',
+      contact='Contact', products='Nos produits', shop='Voir tous les produits',
       cats=['Riz &amp; farine', 'Épices &amp; sauces', 'Fruits &amp; légumes', 'Surgelés', 'Boissons &amp; snacks', 'Ingrédients de cuisine']),
  dict(code='es', file='es.html', name='Español', dir='ltr',
       title='Globia – Supermercado africano y asiático en Mönchengladbach',
@@ -44,7 +44,7 @@ LANGS = [
       h1='Alimentos de <em>África y Asia</em>', sub='Tu supermercado en Mönchengladbach',
       call='Llamar', route='Cómo llegar', address='Dirección', hours_t='Horario',
       hours=['<strong>Lunes – sábado: 10:00 – 20:00</strong>', 'Domingo: cerrado'],
-      contact='Contacto', products='Nuestros productos',
+      contact='Contacto', products='Nuestros productos', shop='Ver todos los productos',
       cats=['Arroz y harina', 'Especias y salsas', 'Frutas y verduras', 'Congelados', 'Bebidas y snacks', 'Ingredientes de cocina']),
  dict(code='ur', file='ur.html', name='اردو', dir='rtl',
       title='Globia – مونشن گلاڈباخ میں افریقی اور ایشیائی سپر مارکیٹ',
@@ -52,7 +52,7 @@ LANGS = [
       h1='<em>افریقہ اور ایشیا</em> کی کھانے پینے کی اشیاء', sub='مونشن گلاڈباخ میں آپ کی سپر مارکیٹ',
       call='کال کریں', route='راستہ دیکھیں', address='پتہ', hours_t='اوقاتِ کار',
       hours=['<strong>پیر تا ہفتہ: صبح 10 بجے سے رات 8 بجے تک</strong>', 'اتوار: بند'],
-      contact='رابطہ', products='ہماری مصنوعات',
+      contact='رابطہ', products='ہماری مصنوعات', shop='تمام مصنوعات دیکھیں',
       cats=['چاول اور آٹا', 'مصالحے اور ساس', 'پھل اور سبزیاں', 'فروزن اشیاء', 'مشروبات اور اسنیکس', 'کھانا پکانے کا سامان']),
  dict(code='hi', file='hi.html', name='हिन्दी', dir='ltr',
       title='Globia – Mönchengladbach में अफ्रीकी और एशियाई सुपरमार्केट',
@@ -60,7 +60,7 @@ LANGS = [
       h1='<em>अफ्रीका और एशिया</em> की खाने-पीने की चीज़ें', sub='Mönchengladbach में आपका सुपरमार्केट',
       call='कॉल करें', route='रास्ता देखें', address='पता', hours_t='खुलने का समय',
       hours=['<strong>सोमवार – शनिवार: सुबह 10 बजे से रात 8 बजे तक</strong>', 'रविवार: बंद'],
-      contact='संपर्क', products='हमारे उत्पाद',
+      contact='संपर्क', products='हमारे उत्पाद', shop='सभी उत्पाद देखें',
       cats=['चावल और आटा', 'मसाले और सॉस', 'फल और सब्ज़ियाँ', 'फ्रोज़न सामान', 'पेय और स्नैक्स', 'खाना पकाने का सामान']),
 ]
 
@@ -125,6 +125,7 @@ def page(L):
     <div class="grid">
 {cats}
     </div>
+    <div class="cta" style="margin-top:28px"><a class="btn btn-gold" href="sortiment.html">{L["shop"]}</a></div>
   </section>
 </main>
 
