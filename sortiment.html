@@ -6,7 +6,7 @@
 <title>Sortiment – Globia, Supermarkt für Afrika &amp; Asien in Mönchengladbach</title>
 <meta name="description" content="Das komplette Sortiment von Globia: Gewürze, Öle, Reis, Tiefkühlware, Getränke, Kosmetik und mehr, mit Preisen und Grundpreisen.">
 <meta name="theme-color" content="#1f7a4a">
-<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 40 40' aria-hidden='true'><circle cx='20' cy='20' r='19' fill='%231f7a4a'/><path d='M20 4a16 16 0 0 1 0 32M20 4a16 16 0 0 0 0 32M5 20h30' stroke='%23f2b63c' stroke-width='2.5' fill='none'/><path d='M20 4c-6 5-6 27 0 32' stroke='%23fff' stroke-width='2.5' fill='none'/></svg>">
+<link rel="icon" href="logo/korb.svg">
 <style>
 :root{
   --green:#1f7a4a; --green-d:#0f4d30; --green-l:#e3f1e9; --on-green:#fff;
@@ -225,6 +225,17 @@ header.main{background:var(--card);backdrop-filter:none;border-bottom:1px solid 
   .kf-cart span{display:none}.kf-icons{padding-bottom:0}
 }
 
+/* ===== Neues Logo (Korb + Schriftzug + Slogan) ===== */
+.kf-logo{align-items:center;gap:12px}
+.kf-logo .kf-sq{width:96px;height:96px;border:3px solid var(--green);display:grid;place-items:center;padding:8px}
+.kf-logo .kf-sq img{width:100%;height:auto}
+.kf-word{display:flex;flex-direction:column;justify-content:center;gap:2px}
+.kf-word img{height:52px;width:auto;display:block}
+.kf-word small{color:var(--green);font-weight:700;letter-spacing:.05em;font-size:.78rem;white-space:nowrap}
+footer .logo img{width:34px;height:auto}
+.logo img{width:34px;height:auto}
+@media (max-width:720px){.kf-logo .kf-sq{width:58px;height:58px;padding:5px}.kf-word img{height:34px}.kf-word small{font-size:.6rem}}
+
 .back{font-weight:700;text-decoration:none;color:var(--green);white-space:nowrap}.back:hover{text-decoration:underline}
 .hrow .back{margin-left:6px}
 noscript p{padding:24px;text-align:center}
@@ -233,7 +244,7 @@ noscript p{padding:24px;text-align:center}
 </head>
 <body>
 <header class="main"><div class="wrap kf">
-  <a class="kf-logo" href="/" dir="ltr" aria-label="Globia Startseite"><span class="kf-sq"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f7a4a"/><path d="M20 4a16 16 0 0 1 0 32M20 4a16 16 0 0 0 0 32M5 20h30" stroke="#f2b63c" stroke-width="2.5" fill="none"/><path d="M20 4c-6 5-6 27 0 32" stroke="#fff" stroke-width="2.5" fill="none"/></svg><b>Globia</b></span><span class="kf-sq2">Online-<br>Sortiment</span></a>
+  <a class="kf-logo" href="/" dir="ltr" aria-label="Globia Startseite"><span class="kf-sq"><img src="logo/korb.svg" alt=""></span><span class="kf-word"><picture><source srcset="logo/schrift-hell.svg" media="(prefers-color-scheme: dark)"><img src="logo/schrift.svg" alt="globia" width="163" height="56"></picture><small lang="en">the whole world in your basket</small></span></a>
   <div class="kf-right">
     <div class="kf-top">
       <nav class="kf-tabs" aria-label="Bereiche"><a href="sortiment.html" aria-current="page">Online-Sortiment</a><a href="/#besuch">Filiale &amp; Öffnungszeiten</a></nav>
@@ -262,7 +273,7 @@ noscript p{padding:24px;text-align:center}
 
 <footer><div class="wrap">
   <div>
-    <a class="logo" href="/" dir="ltr" style="color:#fff;font-size:1.2rem"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f7a4a"/><path d="M20 4a16 16 0 0 1 0 32M20 4a16 16 0 0 0 0 32M5 20h30" stroke="#f2b63c" stroke-width="2.5" fill="none"/><path d="M20 4c-6 5-6 27 0 32" stroke="#fff" stroke-width="2.5" fill="none"/></svg>Globia</a>
+    <a class="logo" href="/" dir="ltr" style="color:#fff;font-size:1.2rem"><img src="logo/korb.svg" alt="" width="40" height="35">globia</a>
   </div>
   <div style="flex:1 1 320px;opacity:.85">Alle Preise in Euro inkl. gesetzlicher MwSt., Grundpreise nach Preisangabenverordnung. Abbildungen sind Symbolbilder. Irrtümer und Preisänderungen vorbehalten. Alkoholische Getränke nur an Personen ab 16 Jahren.</div>
   <div><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span>© 2026 Globia</span></div>

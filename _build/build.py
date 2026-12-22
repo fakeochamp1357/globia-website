@@ -107,12 +107,12 @@ def page(L):
 <meta name="description" content="{L["desc"]}">
 <meta name="theme-color" content="#1f7a4a">
 {fav}{alts}
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="langbar"><div class="wrap"><nav class="lang" aria-label="Sprache / Language">{switch}</nav></div></div>
 <header class="kfh"><div class="wrap">
-  <a class="kf-logo" href="/" dir="ltr" aria-label="Globia"><span class="kf-sq">{I["logo"]}<b>Globia</b></span><span class="kf-sq2">{K["box"]}</span></a>
+  <a class="kf-logo" href="/" dir="ltr" aria-label="Globia"><span class="kf-sq"><img src="logo/korb.svg" alt=""></span><span class="kf-word"><picture><source srcset="logo/schrift-hell.svg" media="(prefers-color-scheme: dark)"><img src="logo/schrift.svg" alt="globia" width="163" height="56"></picture><small lang="en">the whole world in your basket</small></span></a>
   <div class="kf-right">
     <div class="kf-top">
       <nav class="kf-tabs"><a href="sortiment.html">{K["shop"]}</a><a href="#besuch" aria-current="page">{K["store"]}</a></nav>
@@ -172,7 +172,7 @@ def page(L):
 </main>
 
 <footer><div class="wrap">
-  <a class="logo" href="/" dir="ltr">{I["logo"]}Globia</a>
+  <a class="logo" href="/" dir="ltr">{I["logo"]}globia</a>
   <div lang="de" dir="ltr"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><span>© 2026 Globia</span></div>
 </div></footer>
 </body>
